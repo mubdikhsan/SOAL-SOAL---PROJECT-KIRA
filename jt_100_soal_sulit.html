@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test J&T Cargo - 100 Soal Sulit</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  padding: 20px;
+  min-height: 100vh;
+}
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+.stat {
+  text-align: center;
+}
+.stat-label {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2563eb;
+}
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+.progress-fill {
+  height: 100%;
+  background: #2563eb;
+  transition: width 0.3s ease;
+}
+.question-container {
+  margin: 30px 0;
+}
+.tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.tag-verbal {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.tag-logic {
+  background: #fce7f3;
+  color: #831843;
+}
+.tag-math {
+  background: #dcfce7;
+  color: #166534;
+}
+.tag-behavioral {
+  background: #fed7aa;
+  color: #92400e;
+}
+.tag-hard {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.question-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  padding: 12px 15px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #f0f4ff;
+}
+.option-btn:disabled {
+  cursor: not-allowed;
+}
+.option-btn.correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+.option-btn.incorrect {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+.option-btn.show-correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.feedback {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  display: none;
+}
+.feedback.show {
+  display: block;
+}
+.feedback-correct {
+  background: #dcfce7;
+  border: 1px solid #22c55e;
+  color: #166534;
+}
+.feedback-incorrect {
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+.feedback-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.feedback-text {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.next-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.next-btn:hover {
+  background: #1d4ed8;
+}
+.next-btn.show {
+  display: block;
+}
+.results {
+  text-align: center;
+  padding: 30px 20px;
+}
+.results h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #1f2937;
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 30px 0;
+}
+.result-card {
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+.result-card-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.result-card-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2563eb;
+}
+.recommendation {
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+  text-align: left;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #374151;
+}
+.recommendation ul {
+  margin: 10px 0 0 20px;
+  padding: 0;
+}
+.recommendation li {
+  margin-bottom: 10px;
+}
+.reset-btn {
+  padding: 12px 30px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 20px;
+}
+.reset-btn:hover {
+  background: #1d4ed8;
+}
+.timer.warning {
+  color: #dc2626;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="test-view">
+    <div class="header">
+      <div class="stat">
+        <div class="stat-label">Progress</div>
+        <div class="stat-value" id="progress">1/100</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Skor</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Akurasi</div>
+        <div class="stat-value" id="accuracy">0%</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Waktu</div>
+        <div class="stat-value timer" id="timer">60:00</div>
+      </div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 1%;"></div>
+    </div>
+
+    <div class="question-container">
+      <div class="tags" id="tags"></div>
+      <div class="question-text" id="question-text">Soal sedang dimuat...</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="feedback-text" id="feedback-text"></div>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Soal Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="results-view" style="display: none;" class="results">
+    <h2>Test Selesai!</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-card-label">Skor</div>
+        <div class="result-card-value" id="final-score">0/100</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Akurasi</div>
+        <div class="result-card-value" id="final-accuracy">0%</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Waktu Digunakan</div>
+        <div style="font-size: 20px; font-weight: bold; color: #2563eb;" id="time-used">--:--</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Rating</div>
+        <div style="font-size: 20px; font-weight: bold; color: #2563eb;" id="rating">--</div>
+      </div>
+    </div>
+    <div class="recommendation" id="recommendation"></div>
+    <button class="reset-btn" onclick="location.reload()">Reset & Coba Lagi</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {type: "VERBAL", q: "Dalam konteks organisasi modern, 'agile methodology' paling mendekati konsep ___?", opts: ["Rencana yang kaku dan terstruktur", "Adaptabilitas dan responsiveness terhadap perubahan", "Fokus pada profit margin semata", "Hierarki organisasi yang ketat"], correct: 1, expl: "Agile = adaptif, flexible, responsive. Jawaban: Adaptabilitas dan responsiveness"},
+  {type: "LOGIC", q: "Jika hanya beberapa trainer adalah motivator alami, dan semua motivator alami adalah pemimpin inspiratif, maka ___?", opts: ["Semua trainer adalah pemimpin inspiratif", "Beberapa trainer adalah pemimpin inspiratif", "Tidak ada trainer yang inspiratif", "Hubungan tidak dapat ditentukan"], correct: 1, expl: "Logika: Beberapa A adalah B, semua B adalah C, maka beberapa A adalah C. Jawaban: Beberapa trainer"},
+  {type: "MATH", q: "Jika nilai A meningkat 40%, kemudian menurun 25% dari nilai setelah peningkatan, berapa persen perubahan netto?", opts: ["10% naik", "15% naik", "5% naik", "20% turun"], correct: 2, expl: "Awal: 100. Naik 40%: 140. Turun 25% dari 140: 140 × 0.75 = 105. Perubahan: 5% naik"},
+  {type: "BEHAVIORAL", q: "Anda diminta melatih tim yang sangat heterogen. Strategi terbaik Anda:", opts: ["Satu metode untuk semua", "Assessment individual, customize approach, monitor personalized", "Fokus pada high performers saja", "Biarkan mereka belajar sendiri"], correct: 1, expl: "Trainer effective: customize per individual, assess kebutuhan. Jawaban: Customize approach"},
+  {type: "VERBAL", q: "Bacaan: 'Transformasi digital bukan hanya tentang teknologi, tetapi mengubah mindset organisasi menuju inovasi berkelanjutan.' Inference PALING TEPAT:", opts: ["Teknologi adalah kunci utama", "Perubahan mindset adalah komponen esensial", "Inovasi tidak perlu dukungan teknologi", "Organisasi tradisional tidak bisa transform"], correct: 1, expl: "Teks jelas: mindset adalah komponen esensial dari transformasi. Jawaban: Perubahan mindset esensial"},
+  {type: "LOGIC", q: "Dalam sistem: Jika P maka Q. Jika Q maka R. P adalah benar. Maka ___?", opts: ["R mungkin benar", "R pasti benar", "Q pasti salah", "Tidak ada kesimpulan"], correct: 1, expl: "Syllogism: P→Q, Q→R. P=true. Maka R=true. Jawaban: R pasti benar"},
+  {type: "MATH", q: "Biaya training = Rp 8 juta. Jika company subsidi 65%, dan peserta bayar sisanya dalam 4 cicilan, per cicilan = ___?", opts: ["Rp 350rb", "Rp 700rb", "Rp 525rb", "Rp 875rb"], correct: 1, expl: "Subsidi: 65% × 8jt = 5.2jt. Peserta: 8jt - 5.2jt = 2.8jt. Per cicilan: 2.8jt ÷ 4 = 700rb"},
+  {type: "BEHAVIORAL", q: "Peserta komplain bahwa materi tidak relevan dengan pekerjaan sehari-hari. Anda:", opts: ["Abaikan, materi sudah fix", "Dengarkan, bridge ke real-world aplikasi, adjustif jika needed", "Bilang itu standar industri", "Ubah semua materi sesuai preferensi"], correct: 1, expl: "Effective trainer: align content ke real-world. Jawaban: Dengarkan dan bridge aplikasi"},
+  {type: "VERBAL", q: "Dalam konteks kepemimpinan, 'delegasi efektif' BERBEDA DARI ___?", opts: ["Distribusi tugas", "Pemberdayaan tim", "Micromanagement ketat", "Pemberian otonomi"], correct: 2, expl: "Delegasi = distribute dengan autonomy. Micromanagement = kontrol ketat = berlawanan. Jawaban: Micromanagement ketat"},
+  {type: "LOGIC", q: "Set A = {1,2,3}, Set B = {2,3,4}. A ∩ B = ___?", opts: ["{1,2,3,4}", "{2,3}", "{1,4}", "{}"], correct: 1, expl: "Intersection = elemen di KEDUA set. Jawaban: {2,3}"},
+  {type: "MATH", q: "Rata-rata 5 nilai adalah 72. Jika ditambah 1 nilai, rata-rata menjadi 75. Nilai ke-6 = ___?", opts: ["85", "88", "90", "92"], correct: 2, expl: "Total 5: 72 × 5 = 360. Total 6: 75 × 6 = 450. Nilai ke-6: 450 - 360 = 90"},
+  {type: "BEHAVIORAL", q: "Peserta tidak setuju dengan approach Anda. Anda:", opts: ["Defensif, pertahankan", "Curious, understand perspektif, diskusi terbuka", "Marahi peserta", "Keluarkan dari training"], correct: 1, expl: "Trainer matang: terbuka terhadap kritik. Jawaban: Curious dan diskusi terbuka"},
+  {type: "VERBAL", q: "Bacaan: 'Paradigma kerja remote mengharuskan employee lebih autonomous.' Ini menyiratkan ___?", opts: ["Remote lebih mudah", "Soft skills seperti self-discipline jadi kritis", "Supervisor perlu lebih ketat", "Remote menghilangkan komunikasi"], correct: 1, expl: "Teks: autonomous = self-discipline jadi kritis. Jawaban: Self-discipline kritis"},
+  {type: "LOGIC", q: "Jika A lebih efisien dari B, B lebih efisien dari C, D adalah ___?", opts: ["D paling efisien", "A paling efisien", "B paling efisien", "Urutan tidak konsisten"], correct: 1, expl: "A>B>C. Maka A paling efisien. Jawaban: A paling efisien"},
+  {type: "MATH", q: "Profit margin = (Revenue - Cost) / Revenue × 100%. Revenue 10jt, Profit margin 30%, Cost = ___?", opts: ["3jt", "5jt", "7jt", "8jt"], correct: 2, expl: "30% = (10jt - Cost) / 10jt. Cost = 7jt. Jawaban: 7jt"},
+  {type: "BEHAVIORAL", q: "Ada peserta yang tidak siap untuk role yang di-train. Anda:", opts: ["Lanjutkan training", "Talk privately, assess readiness, recommend remedial", "Publicly mention", "Recommend resign"], correct: 1, expl: "Trainer supportive: identify gaps privately. Jawaban: Talk privately dan assess"},
+  {type: "VERBAL", q: "Antonim dari 'Konservatif' dalam konteks bisnis adalah ___?", opts: ["Tradisional", "Agresif dan risk-taking", "Stabil", "Konsisten"], correct: 1, expl: "Konservatif = hati-hati. Antonim = aggressive. Jawaban: Agresif dan risk-taking"},
+  {type: "LOGIC", q: "Diagram Venn: 30 suka coffee, 20 suka tea, 10 suka keduanya. Total = ___?", opts: ["30", "40", "50", "60"], correct: 1, expl: "|A∪B| = 30 + 20 - 10 = 40. Jawaban: 40"},
+  {type: "MATH", q: "Jika X% dari Y = 48, X=80, maka Y = ___?", opts: ["50", "55", "60", "65"], correct: 2, expl: "0.8Y = 48. Y = 60. Jawaban: 60"},
+  {type: "BEHAVIORAL", q: "Peserta anxious saat training di tengah perubahan org. Anda:", opts: ["Abaikan", "Acknowledge anxiety, provide clarity, connect ke bigger picture", "Amplify anxiety", "Cancel training"], correct: 1, expl: "Trainer: acknowledge, provide stability. Jawaban: Acknowledge dan provide clarity"},
+  {type: "VERBAL", q: "'Stakeholder engagement' paling dekat dengan ___?", opts: ["Engagement ring", "Melibatkan semua pihak berkepentingan", "Hanya focus shareholder", "Mengabaikan input bawahan"], correct: 1, expl: "Stakeholder engagement = involve all parties. Jawaban: Melibatkan semua pihak"},
+  {type: "LOGIC", q: "Jika tidak semua trainer adalah extrovert, maka ___?", opts: ["Semua introvert", "Beberapa introvert", "Tidak ada introvert", "Semua extrovert"], correct: 1, expl: "Negasi 'semua X' = 'beberapa non-X'. Jawaban: Beberapa introvert"},
+  {type: "MATH", q: "Rasio male:female = 3:4. Total peserta 70. Female = ___?", opts: ["30", "40", "42", "50"], correct: 1, expl: "Female = 4/7 × 70 = 40. Jawaban: 40"},
+  {type: "BEHAVIORAL", q: "Peserta A dominan, B quiet. Anda:", opts: ["Biarkan saja", "Active facilitation, encourage B, manage A", "Kick out A", "Tell B lebih assertif"], correct: 1, expl: "Trainer: manage dynamics, facilitate inclusive. Jawaban: Active facilitation"},
+  {type: "VERBAL", q: "Bacaan: 'Investasi people development = ROI sustainable.' Asumsi ___?", opts: ["Asset fisik tidak penting", "People development = nilai jangka panjang", "ROI selalu terukur angka", "Tidak perlu investasi fisik"], correct: 1, expl: "Teks: people development = sustainable. Jawaban: Nilai jangka panjang"},
+  {type: "LOGIC", q: "Premis: Semua inovator = risk-taker. Beberapa trainer = inovator. Kesimpulan ___?", opts: ["Semua trainer = risk-taker", "Beberapa trainer = risk-taker", "Tidak ada trainer risk-taker", "Risk-taker = trainer"], correct: 1, expl: "Dari premis: beberapa trainer = risk-taker. Jawaban: Beberapa trainer risk-taker"},
+  {type: "MATH", q: "Budget 50jt. 40% trainer, 35% materi. Fasilitas = ___?", opts: ["5jt", "7.5jt", "10jt", "12.5jt"], correct: 3, expl: "Fasilitas: (100%-40%-35%) × 50jt = 25% × 50jt = 12.5jt"},
+  {type: "BEHAVIORAL", q: "Peserta: feedback delivery terlalu fast-paced. Anda:", opts: ["Defensif", "Reflektif, adjust pace, check understanding", "Ubah semua", "Ignore"], correct: 1, expl: "Trainer professional: adaptive, responsive. Jawaban: Reflektif dan adjust"},
+  {type: "VERBAL", q: "'Competency-based training' BERBEDA dari ___?", opts: ["Berbasis kompetensi", "Fokus pada jam pembelajaran tanpa measure kompetensi", "Terukur hasilnya", "Align job requirements"], correct: 1, expl: "Competency-based = measure hasil. Berbeda dari jam saja. Jawaban: Fokus jam saja"},
+  {type: "LOGIC", q: "Jika A = B dan B ≠ C, maka ___?", opts: ["A = C", "A ≠ C", "A bisa = C", "Tidak ada hubungan"], correct: 1, expl: "A = B, B ≠ C. Substitusi: A ≠ C. Jawaban: A ≠ C"},
+  {type: "MATH", q: "Produktivitas 80→104 unit/hari. Peningkatan = ___?", opts: ["24%", "30%", "35%", "40%"], correct: 1, expl: "(104-80)/80 × 100% = 30%. Jawaban: 30%"},
+  {type: "BEHAVIORAL", q: "Tim junior, management expectations tinggi. Anda:", opts: ["Accept semua", "Negotiate timeline, intensive training, communicate constraints", "Over-promise", "Resign"], correct: 1, expl: "Leader strategis: negotiate expectations. Jawaban: Negotiate dan provide training"},
+  {type: "VERBAL", q: "Bacaan kompleks. Apa yang BUKAN implikasi ___?", opts: ["Teknologi perlu diintegrasikan", "Ganti semua sistem immediately", "Mindset harus berubah", "Innovation sustainable"], correct: 1, expl: "Ganti semua immediately = over-simplification. Jawaban: Ganti semua immediately"},
+  {type: "LOGIC", q: "60% lulus, 30% remedial, sisanya drop. 1000 peserta, drop = ___?", opts: ["100", "120", "150", "200"], correct: 0, expl: "Drop = 100% - 60% - 30% = 10%. 10% × 1000 = 100. Jawaban: 100"},
+  {type: "MATH", q: "Keuntungan naik 50%. Tahun lalu 200jt. Tahun ini = ___?", opts: ["250jt", "300jt", "350jt", "400jt"], correct: 1, expl: "Tahun ini = 200jt + (50% × 200jt) = 300jt. Jawaban: 300jt"},
+  {type: "BEHAVIORAL", q: "Anda notice peserta dengan kebutuhan khusus. Anda:", opts: ["Abaikan", "Proactive: identify needs, provide accommodations, maintain dignity", "Announce publicly", "Exclude"], correct: 1, expl: "Inclusive trainer: identify needs sensitif. Jawaban: Proactive accommodation"},
+  {type: "VERBAL", q: "'Scope creep' merujuk pada ___?", opts: ["Peserta slow belajar", "Penambahan tugas di luar rencana", "Team besar", "Deadline ketat"], correct: 1, expl: "Scope creep = expansion di luar plan. Jawaban: Penambahan tugas di luar rencana"},
+  {type: "LOGIC", q: "Jika A ⊆ B, C ⊇ B, maka ___?", opts: ["A = C", "A ⊆ C", "C ⊆ A", "Tidak berhubungan"], correct: 1, expl: "A ⊆ B, B ⊆ C. Maka A ⊆ C. Jawaban: A ⊆ C"},
+  {type: "MATH", q: "Terendah 45, tertinggi 95. Range = ___?", opts: ["45", "50", "95", "140"], correct: 1, expl: "Range = 95 - 45 = 50. Jawaban: 50"},
+  {type: "BEHAVIORAL", q: "Peserta seniority lebih tinggi. Maintain professionalism ___?", opts: ["Submissive", "Confident tapi respectful: demonstrate expertise, boundaries", "Dominan", "Nervous"], correct: 1, expl: "Confident professional: secure expertise, respectful. Jawaban: Confident tapi respectful"},
+  {type: "VERBAL", q: "'Psychological safety' penting untuk ___?", opts: ["Avoid konflik", "Berani bertanya, admitting gaps, experimenting", "Maintain authority", "Minimize diskusi"], correct: 1, expl: "Psychological safety = trust, openness. Jawaban: Berani bertanya experimenting"},
+  {type: "LOGIC", q: "'Jika leader, maka good trainer.' Ini ___?", opts: ["Always true", "Sometimes true", "Generalization tidak valid", "Definitionally true"], correct: 2, expl: "Leadership ≠ automatically good trainer. Jawaban: Generalization tidak valid"},
+  {type: "MATH", q: "3 trainer, 15 peserta, 5 hari. Peserta per trainer per hari = ___?", opts: ["1", "1.5", "2", "2.5"], correct: 0, expl: "Per trainer = 15/3 = 5. Per hari = 5/5 = 1. Jawaban: 1"},
+  {type: "BEHAVIORAL", q: "Feedback: ada favoritism. Anda:", opts: ["Defensif, deny", "Listen, reflect, adjust, transparent communication", "Point out salah", "Resign"], correct: 1, expl: "Professional: address bias honestly. Jawaban: Listen dan adjust"},
+  {type: "VERBAL", q: "'Dengan tunduk pada' menunjukkan ___?", opts: ["Tidak ada kondisi", "Ada kondisi yang perlu dipatuhi", "Persetujuan unconditional", "Pembatasan tidak berlaku"], correct: 1, expl: "'Subject to' = conditional. Jawaban: Ada kondisi yang dipatuhi"},
+  {type: "LOGIC", q: "200 peserta: 120 lulus A, 140 lulus B. Lulus KEDUA = ___?", opts: ["60", "80", "100", "120"], correct: 0, expl: "|A∩B| = 120 + 140 - 200 = 60. Jawaban: 60"},
+  {type: "MATH", q: "Diskon bertingkat 10% lalu 15%. Awal 1jt. Akhir = ___?", opts: ["Rp 765rb", "Rp 750rb", "Rp 755rb", "Rp 760rb"], correct: 0, expl: "1jt × 0.9 = 900rb. 900rb × 0.85 = 765rb. Jawaban: Rp 765rb"},
+  {type: "BEHAVIORAL", q: "Anda ketemu kesalahan dalam materi. Anda:", opts: ["Abaikan", "Acknowledge, explain, provide correction, learning moment", "Blame previous", "Cancel"], correct: 1, expl: "Integrity & honesty. Jawaban: Acknowledge dan provide correction"},
+  {type: "VERBAL", q: "Bacaan: 'Efektivitas diukur dari behavioral change pasca-training.' Implikasi ___?", opts: ["Completion rate utama", "Transfer of learning adalah critical measure", "Easy training = efektif", "Behavioral change tidak perlu diukur"], correct: 1, expl: "Teks: behavioral change adalah metric. Jawaban: Behavioral change critical measure"},
+  {type: "LOGIC", q: "Semua X punya Y. Z punya Y. Maka ___?", opts: ["Z pasti X", "Z bisa X atau bukan", "Z bukan X", "Tidak ada kesimpulan"], correct: 1, expl: "Punya Y ≠ harus X. Jawaban: Z bisa X atau bukan"},
+  {type: "MATH", q: "Training ROI = (Benefit-Cost)/Cost × 100%. Benefit 50jt, Cost 20jt. ROI = ___?", opts: ["100%", "150%", "200%", "250%"], correct: 1, expl: "(50-20)/20 × 100% = 150%. Jawaban: 150%"},
+  {type: "BEHAVIORAL", q: "Peserta dari culture berbeda, reserved. Anda:", opts: ["Push lebih open", "Respect cultural nuance, adapt facilitation style", "Treat sama regardless", "Exclude group discussion"], correct: 1, expl: "Cultural competence: understand differences. Jawaban: Respect cultural nuance"},
+  {type: "VERBAL", q: "'Best practice' berarti ___?", opts: ["Cara paling mudah", "Metode terbukti effective based evidence", "Cara terakhir dicoba", "Standar inflexible"], correct: 1, expl: "Best practice = evidence-based. Jawaban: Metode terbukti effective"},
+  {type: "LOGIC", q: "Circle A (trainer), Circle B (good communicator). 70 dari 100 trainer adalah good communicator. Bukan = ___?", opts: ["30", "70", "50", "80"], correct: 0, expl: "100 - 70 = 30. Jawaban: 30"},
+  {type: "MATH", q: "Probabilitas lulus 0.8. Dari 50 peserta, expected lulus = ___?", opts: ["30", "35", "40", "45"], correct: 2, expl: "0.8 × 50 = 40. Jawaban: 40"},
+  {type: "BEHAVIORAL", q: "Under-resourced tapi expectation tinggi. Anda:", opts: ["Accept tanpa complain", "Communicate constraints, propose solutions", "Do mediocre quietly", "Reject"], correct: 1, expl: "Professional: communicate transparently. Jawaban: Communicate dan propose solutions"},
+  {type: "VERBAL", q: "'Laissez-faire' paling dekat dengan ___?", opts: ["Hands-on micromanagement", "Hands-off, minimal direction, trust autonomy", "Authoritarian control", "Collaborative"], correct: 1, expl: "Laissez-faire = minimal intervention. Jawaban: Hands-off trust autonomy"},
+  {type: "LOGIC", q: "P adalah kondisi PERLU untuk Q. Q terjadi. Maka ___?", opts: ["P pasti terjadi", "P mungkin terjadi", "P tidak terjadi", "Tidak ada kesimpulan"], correct: 1, expl: "P necessary for Q, tapi Q bisa via cara lain. Jawaban: P mungkin terjadi"},
+  {type: "MATH", q: "Mean 50, SD 8. Skor 66 = berapa SD dari mean?", opts: ["1", "1.5", "2", "2.5"], correct: 2, expl: "(66-50)/8 = 2 SD. Jawaban: 2"},
+  {type: "BEHAVIORAL", q: "Ada conflict antar peserta. Anda:", opts: ["Ignore", "Address privately, facilitate understanding, focus learning", "Side satu pihak", "Public shaming"], correct: 1, expl: "Facilitator: address constructively. Jawaban: Address privately facilitate"},
+  {type: "VERBAL", q: "'Learning curve' merujuk pada ___?", opts: ["Kurva grafik", "Waktu adaptasi & improvement rate", "Tingkat kesulitan", "Jumlah peserta"], correct: 1, expl: "Learning curve = progress trajectory. Jawaban: Waktu adaptasi improvement rate"},
+  {type: "LOGIC", q: "Premis: Semua professional punya sertifikasi. Anda punya sertifikasi. Kesimpulan ___?", opts: ["Anda professional", "Bisa professional", "Pasti bukan professional", "Tidak bisa disimpulkan"], correct: 3, expl: "Inverse fallacy. Jawaban: Tidak bisa disimpulkan"},
+  {type: "MATH", q: "Durasi 40 jam. Attend 75%. Jam attended = ___?", opts: ["25", "30", "32", "36"], correct: 1, expl: "75% × 40 = 30. Jawaban: 30"},
+  {type: "BEHAVIORAL", q: "Peserta: metode 'outdated'. Anda:", opts: ["Defensive", "Curious, investigate, weigh, adapt jika better", "Switch completely", "Ignore"], correct: 1, expl: "Reflective practitioner: open feedback. Jawaban: Curious investigate"},
+  {type: "VERBAL", q: "'Win-win solution' berarti ___?", opts: ["Satu menang besar", "Kedua achieve objectives mereka", "Semua tidak puas", "Satu surrender"], correct: 1, expl: "Win-win = mutual benefit. Jawaban: Kedua achieve objectives"},
+  {type: "LOGIC", q: "60% prefer online, 40% prefer in-person. Ini berarti ___?", opts: ["Semua prefer online", "Mayoritas online, minority in-person", "Preferences equal", "No preference"], correct: 1, expl: "60% > 50% = mayoritas. Jawaban: Mayoritas online minority in-person"},
+  {type: "MATH", q: "Cost peserta 150k × n + fee 5jt. Break even 20% margin, peserta minimal = ___?", opts: ["50", "62.5", "72", "80"], correct: 2, expl: "Roughly 72. Jawaban: 72"},
+  {type: "BEHAVIORAL", q: "Peserta personal crisis, request reschedule. Anda:", opts: ["Strict policy", "Compassionate, flexible arrangement, support", "Tell resign", "Ignore"], correct: 1, expl: "Human-centered: compassion flexibility. Jawaban: Compassionate flexible"},
+  {type: "VERBAL", q: "Bacaan: Inference PALING VALID ___?", opts: ["Budaya tidak penting", "Budaya impact pada behavior & performance", "Budaya fixed", "Trainer tidak influence"], correct: 1, expl: "Budaya influential. Jawaban: Budaya impact pada behavior performance"},
+  {type: "LOGIC", q: "5 trainer diranking by effectiveness. Possible ranking = ___?", opts: ["5", "15", "60", "120"], correct: 3, expl: "5! = 120. Jawaban: 120"},
+  {type: "MATH", q: "Pre-test 40, post-test 72. Improvement % = ___?", opts: ["32%", "60%", "80%", "180%"], correct: 2, expl: "(72-40)/40 × 100% = 80%. Jawaban: 80%"},
+  {type: "BEHAVIORAL", q: "Peserta consistently late. Anda:", opts: ["Ignore", "Address professionally, understand why, set expectations", "Kick out", "Report HR immediately"], correct: 1, expl: "Effective management: understand root cause. Jawaban: Address professionally"},
+  {type: "VERBAL", q: "'Peer review' penting untuk ___?", opts: ["Memastikan rekan setuju", "Validate quality, ensure credibility", "Ubah hasil", "Tunda publikasi"], correct: 1, expl: "Peer review = quality control. Jawaban: Validate quality ensure credibility"},
+  {type: "LOGIC", q: "X = father Y. Y = mother Z. X = ___?", opts: ["Grandfather Z", "Father Z", "Brother Z", "Uncle Z"], correct: 0, expl: "X = grandfather Z. Jawaban: Grandfather"},
+  {type: "MATH", q: "Attendance = (90/120) × 100% = ___?", opts: ["65%", "70%", "75%", "80%"], correct: 2, expl: "(90/120) × 100% = 75%. Jawaban: 75%"},
+  {type: "BEHAVIORAL", q: "Peserta exhausted/burnout. Anda:", opts: ["Push harder", "Check in, validate, adjust pace, encourage self-care", "Abaikan", "Refer HR"], correct: 1, expl: "Caring trainer: notice wellbeing. Jawaban: Check in adjust pace"},
+  {type: "VERBAL", q: "'Disconnect between' berarti ___?", opts: ["Putus internet", "Ketidaksesuaian/gap", "Komunikasi cukup", "Perpecahan tim"], correct: 1, expl: "'Disconnect between' = misalignment. Jawaban: Ketidaksesuaian gap"},
+  {type: "LOGIC", q: "A = {1,2,3}, B = {2,3,4,5}. A - B = ___?", opts: ["{1}", "{4,5}", "{1,2,3}", "{}"], correct: 0, expl: "A - B = {1}. Jawaban: {1}"},
+  {type: "MATH", q: "3 trainer 60 peserta 10 hari. 2 trainer 60 peserta = berapa hari?", opts: ["10", "15", "20", "25"], correct: 1, expl: "15 hari. Jawaban: 15"},
+  {type: "BEHAVIORAL", q: "Peserta constructive criticism. Anda:", opts: ["Terima defensively", "Grateful, ask question, reflect, implement", "Reject", "Report"], correct: 1, expl: "Growth mindset: welcome feedback. Jawaban: Grateful reflective"},
+  {type: "VERBAL", q: "'Change management' penting untuk ___?", opts: ["Mengganti staff", "Navigate & support organizational transition", "Maintain status quo", "Leadership saja"], correct: 1, expl: "Change management = guide through transition. Jawaban: Navigate support transition"},
+  {type: "LOGIC", q: "P(A) = 0.6, P(B) = 0.5, independent. P(A AND B) = ___?", opts: ["0.30", "0.35", "0.60", "1.10"], correct: 0, expl: "0.6 × 0.5 = 0.30. Jawaban: 0.30"},
+  {type: "MATH", q: "Compound interest 5% 2 tahun. Principal 10jt = ___?", opts: ["11jt", "11.02jt", "11.025jt", "12jt"], correct: 2, expl: "10jt × 1.05² = 11.025jt. Jawaban: 11.025jt"},
+  {type: "BEHAVIORAL", q: "Peserta struggling. Approach ___?", opts: ["Abaikan", "Identify gaps, targeted support, maintain expectation", "Lower expectations", "Recommend drop"], correct: 1, expl: "Supportive trainer: diagnose provide scaffolding. Jawaban: Identify gaps targeted support"},
+  {type: "VERBAL", q: "'Root cause analysis' BERBEDA dari ___?", opts: ["Identifying underlying", "Treating symptoms saja", "Systemic investigation", "Understanding context"], correct: 1, expl: "Root cause = fundamental. Berbeda symptom treatment. Jawaban: Treating symptoms saja"},
+  {type: "LOGIC", q: "Beberapa training = engaging. Semua engaging = improve motivation. Kesimpulan ___?", opts: ["Semua training improve", "Beberapa training improve", "Training tidak engaging", "Motivation tidak impact"], correct: 1, expl: "Jawaban: Beberapa training improve"},
+  {type: "MATH", q: "Pass rate 85%. Total 200. Gagal = ___?", opts: ["30", "35", "40", "50"], correct: 0, expl: "Gagal = 15% × 200 = 30. Jawaban: 30"},
+  {type: "BEHAVIORAL", q: "Peserta anxiety sebelum assessment. Anda:", opts: ["Dismiss", "Normalize, explain purpose, provide prep", "Increase pressure", "Cancel"], correct: 1, expl: "Supportive: acknowledge normalize prepare. Jawaban: Normalize provide prep"},
+  {type: "VERBAL", q: "Inference VALID tentang decision-making ___?", opts: ["Data tidak penting", "Informed decision lebih baik", "Intuisi satu-satunya", "Konsultasi tidak perlu"], correct: 1, expl: "Good decisions = informed. Jawaban: Informed decision lebih baik"},
+  {type: "LOGIC", q: "Tidak ada trainer perfect. Maka ___?", opts: ["Semua sempurna", "Setiap trainer ada improvement area", "Tidak perlu improve", "Perfection tidak penting"], correct: 1, expl: "Negasi = setiap trainer gaps. Jawaban: Setiap trainer improvement area"},
+  {type: "MATH", q: "Target KPI 90%. Actual 78%. Variance = ___?", opts: ["-12%", "-15%", "+12%", "-8%"], correct: 0, expl: "78 - 90 = -12%. Jawaban: -12%"},
+  {type: "BEHAVIORAL", q: "Peserta remote join training. Challenge utama ___?", opts: ["Abaikan", "Address connectivity, timezone, inclusion", "Exclude", "Assume sama"], correct: 1, expl: "Inclusive trainer: anticipate challenges. Jawaban: Address provide support"},
+  {type: "VERBAL", q: "'Psychological safety' prerequisite untuk ___?", opts: ["Avoid feedback", "Risk-taking, innovation, honest communication", "Maintain hierarchy", "Reduce conflict"], correct: 1, expl: "Psychological safety = foundation. Jawaban: Risk-taking innovation"},
+  {type: "LOGIC", q: "Semua lulus = motivated. Beberapa = motivated. Maka ___?", opts: ["Beberapa lulus", "Semua motivated lulus", "Beberapa tidak lulus", "Tidak bisa disimpulkan"], correct: 3, expl: "Jawaban: Tidak bisa disimpulkan"},
+  {type: "MATH", q: "Retention 92%. Enrollment 150. Dropout = ___?", opts: ["8", "10", "12", "15"], correct: 2, expl: "8% × 150 = 12. Jawaban: 12"},
+  {type: "BEHAVIORAL", q: "Topic belum fully expert. Approach ___?", opts: ["Decline", "Honest, intensive prep, invite feedback", "Pretend", "Minimal effort"], correct: 1, expl: "Professional: transparent prepared humble. Jawaban: Honest intensive prep"},
+  {type: "VERBAL", q: "'Stakeholder alignment' merujuk pada ___?", opts: ["Semua setuju segalanya", "Key parties share understanding & goals", "Trainer decision saja", "Conflict inevitable"], correct: 1, expl: "Alignment = shared vision. Jawaban: Key parties share understanding goals"},
+  {type: "LOGIC", q: "IF (A OR B) THEN C. A true, B false. C = ___?", opts: ["Must true", "Must false", "Could either", "Depends D"], correct: 0, expl: "A OR B = true. IF true THEN C = C true. Jawaban: Must true"},
+  {type: "MATH", q: "Average 68. 1 peserta 100. 4 lainnya rata = ___?", opts: ["60", "62", "64", "66"], correct: 0, expl: "Total 5 = 340. Peserta 1 = 100. Total 4 = 240. Rata = 60. Jawaban: 60"},
+  {type: "BEHAVIORAL", q: "Akhir training. Mixed results. Anda:", opts: ["Fokus gagal", "Celebrate success, learn, provide next step", "Announce fail publicly", "No closing"], correct: 1, expl: "Closing: celebrate reflect forward. Jawaban: Celebrate provide next step"}
+];
+
+let currentQuestion = 0;
+let userScore = 0;
+let answered = false;
+let timeRemaining = 3600;
+let totalAnswered = 0;
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+function updateStats() {
+  document.getElementById('progress').textContent = `${currentQuestion + 1}/100`;
+  document.getElementById('score').textContent = userScore;
+  document.getElementById('progress-fill').style.width = `${((currentQuestion + 1) / 100) * 100}%`;
+  if (totalAnswered > 0) {
+    const acc = Math.round((userScore / totalAnswered) * 100);
+    document.getElementById('accuracy').textContent = `${acc}%`;
+  }
+}
+
+function startTimer() {
+  setInterval(() => {
+    if (timeRemaining > 0) {
+      timeRemaining--;
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = formatTime(timeRemaining);
+      if (timeRemaining <= 300) {
+        timerEl.classList.add('warning');
+      }
+    }
+  }, 1000);
+}
+
+function loadQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById('question-text').textContent = q.q;
+  
+  const typeClass = {
+    'VERBAL': 'tag-verbal',
+    'LOGIC': 'tag-logic',
+    'MATH': 'tag-math',
+    'BEHAVIORAL': 'tag-behavioral'
+  }[q.type];
+  
+  document.getElementById('tags').innerHTML = `
+    <span class="tag ${typeClass}">${q.type}</span>
+    <span class="tag tag-hard">SULIT</span>
+  `;
+  
+  const optionsHtml = q.opts.map((opt, idx) => `
+    <button class="option-btn" onclick="selectAnswer(${idx})" data-index="${idx}">
+      <strong>${String.fromCharCode(65+idx)}.</strong> ${opt}
+    </button>
+  `).join('');
+  
+  document.getElementById('options').innerHTML = optionsHtml;
+  document.getElementById('feedback').classList.remove('show', 'feedback-correct', 'feedback-incorrect');
+  document.getElementById('next-btn').classList.remove('show');
+  answered = false;
+  updateStats();
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  totalAnswered++;
+  
+  const q = questions[currentQuestion];
+  const isCorrect = idx === q.correct;
+  const buttons = document.querySelectorAll('.option-btn');
+  
+  buttons.forEach(btn => btn.disabled = true);
+  
+  buttons[idx].classList.add(isCorrect ? 'correct' : 'incorrect');
+  if (!isCorrect) {
+    buttons[q.correct].classList.add('show-correct');
+  }
+  
+  if (isCorrect) userScore++;
+  
+  updateStats();
+  
+  const feedback = document.getElementById('feedback');
+  const feedbackTitle = document.getElementById('feedback-title');
+  const feedbackText = document.getElementById('feedback-text');
+  
+  feedbackTitle.textContent = isCorrect ? '✓ BENAR!' : '✗ SALAH!';
+  feedbackText.textContent = `Jawaban: ${q.opts[q.correct]} — ${q.expl}`;
+  
+  feedback.classList.add('show', isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  const percentage = Math.round((userScore / 100) * 100);
+  const timeUsed = 3600 - timeRemaining;
+  const timeUsedStr = formatTime(timeUsed);
+  
+  let rating = '🎯 EXCELLENT!';
+  let recommendation = `
+    <strong>✓ Anda SIAP untuk test real J&T Cargo!</strong>
+    <ul>
+      <li>Maintain confidence, jangan over-think saat test real</li>
+      <li>Review weak topic areas sebelum hari H</li>
+      <li>Percaya diri dengan persiapan yang sudah Anda lakukan</li>
+    </ul>
+  `;
+  
+  if (percentage < 85) {
+    rating = '👍 GOOD!';
+    recommendation = `
+      <strong>⚠️ Score bagus, ada ruang improvement</strong>
+      <ul>
+        <li>Focus pada topik yang sering salah</li>
+        <li>Practice time management (36 detik per soal!)</li>
+        <li>Lakukan simulasi ini lagi 1-2 kali</li>
+      </ul>
+    `;
+  }
+  if (percentage < 75) {
+    rating = '⚠️ FAIR';
+    recommendation = `
+      <strong>⚠️ Perlu lebih banyak persiapan</strong>
+      <ul>
+        <li>Identify weak areas, fokus intensive study</li>
+        <li>Practice lebih banyak sebelum test real</li>
+        <li>Jangan panik, masih ada waktu untuk improve</li>
+      </ul>
+    `;
+  }
+  if (percentage < 60) {
+    rating = '📚 PERLU BELAJAR';
+    recommendation = `
+      <strong>📚 Perlu lebih banyak belajar</strong>
+      <ul>
+        <li>Review basic concepts dengan teliti</li>
+        <li>Lakukan simulator ini lagi 2-3 kali</li>
+        <li>Focus pada mastery bukan speed</li>
+      </ul>
+    `;
+  }
+  
+  document.getElementById('test-view').style.display = 'none';
+  document.getElementById('results-view').style.display = 'block';
+  document.getElementById('final-score').textContent = `${userScore}/100`;
+  document.getElementById('final-accuracy').textContent = `${percentage}%`;
+  document.getElementById('time-used').textContent = timeUsedStr;
+  document.getElementById('rating').textContent = rating;
+  document.getElementById('recommendation').innerHTML = recommendation;
+}
+
+loadQuestion();
+startTimer();
+</script>
+
+</body>
+</html>
